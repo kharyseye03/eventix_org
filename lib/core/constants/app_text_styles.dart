@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'app_colors.dart';
+import 'app_dimens.dart';
 
 /// Typographie : une seule police (Outfit) pour toute l'app.
 abstract final class AppTextStyles {
@@ -52,6 +53,62 @@ abstract final class AppTextStyles {
     letterSpacing: 1,
     fontWeight: FontWeight.w600,
     color: AppColors.primaryDark,
+  );
+
+  /// Texte saisi dans un champ.
+  static const TextStyle input = TextStyle(
+    fontFamily: fontFamily,
+    fontSize: 16,
+    fontWeight: FontWeight.w500,
+    color: AppColors.textPrimary,
+  );
+
+  /// Chiffre du code de vérification.
+  static const TextStyle otpDigit = TextStyle(
+    fontFamily: fontFamily,
+    fontSize: 22,
+    fontWeight: FontWeight.w600,
+    color: AppColors.textPrimary,
+  );
+
+  /// Titre d'une carte d'événement.
+  static const TextStyle cardTitle = TextStyle(
+    fontFamily: fontFamily,
+    fontSize: 16,
+    fontWeight: FontWeight.w600,
+    color: AppColors.textPrimary,
+  );
+
+  /// Petit texte en gras (statuts, compteurs, onglets).
+  /// Grand compteur (entrées scannées).
+  static const TextStyle counter = TextStyle(
+    fontFamily: fontFamily,
+    fontSize: AppDimens.counterValue,
+    fontWeight: FontWeight.w700,
+    color: AppColors.textPrimary,
+  );
+
+  /// Titre de l'événement actif.
+  static const TextStyle eventTitle = TextStyle(
+    fontFamily: fontFamily,
+    fontSize: 22,
+    fontWeight: FontWeight.w700,
+    color: AppColors.textPrimary,
+  );
+
+  /// Saisie mise en avant (prix, quantité).
+  static const TextStyle inputLarge = TextStyle(
+    fontFamily: fontFamily,
+    fontSize: 22,
+    fontWeight: FontWeight.w700,
+    color: AppColors.textPrimary,
+  );
+
+  static const TextStyle captionStrong = TextStyle(
+    fontFamily: fontFamily,
+    fontSize: 12,
+    fontWeight: FontWeight.w600,
+    color: AppColors.textPrimary,
   );
 
   static const TextStyle caption = TextStyle(
