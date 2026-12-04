@@ -106,6 +106,33 @@ abstract final class AppTheme {
         color: AppColors.border,
         thickness: AppDimens.borderWidth,
       ),
+      snackBarTheme: SnackBarThemeData(
+        behavior: SnackBarBehavior.floating,
+        backgroundColor: AppColors.dark,
+        contentTextStyle: AppTextStyles.body.copyWith(color: AppColors.onDark),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppDimens.radiusM),
+        ),
+      ),
+      // Barre d'onglets : onglet actif sur pastille jaune, comme sur la maquette
+      navigationBarTheme: NavigationBarThemeData(
+        backgroundColor: AppColors.background,
+        surfaceTintColor: Colors.transparent,
+        indicatorColor: AppColors.primary,
+        labelTextStyle: WidgetStateProperty.resolveWith(
+          (states) => states.contains(WidgetState.selected)
+              ? AppTextStyles.captionStrong
+              : AppTextStyles.caption.copyWith(color: AppColors.textSecondary),
+        ),
+        iconTheme: WidgetStateProperty.resolveWith(
+          (states) => IconThemeData(
+            size: AppDimens.iconSize,
+            color: states.contains(WidgetState.selected)
+                ? AppColors.textPrimary
+                : AppColors.textMuted,
+          ),
+        ),
+      ),
     );
   }
 }
