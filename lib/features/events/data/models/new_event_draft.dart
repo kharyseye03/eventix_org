@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../../shared/formatters/senegal_phone_formatter.dart';
+
 import 'event.dart';
 import 'payment_channel.dart';
 import 'ticket_type.dart';
@@ -25,6 +27,17 @@ class NewEventDraft extends ChangeNotifier {
   Map<PaymentChannel, String> payments = {};
 
   int get assigned => ticketTypes.fold(0, (sum, type) => sum + type.quota);
+
+  /// Étape Infos : les champs marqués * sont remplis (l'heure reste facultative).
+  bool get hasRequiredInfo =>
+      name.isNotEmpty && date != null && venue.isNotEmpty && capacity > 0;
+
+  /// Étape Billets : au moins un type, sans dépasser la capacité.
+  bool get hasValidTickets => ticketTypes.isNotEmpty && assigned <= capacity;
+
+  /// Étape Paiement : au moins un canal, et un numéro valide pour chacun.
+  bool get hasValidPayments =>
+      payments.isNotEmpty && payments.values.every(isValidSenegalMobile);
 
   /// Événement créé à partir du brouillon ; [fallbackTitle] si le nom est vide.
   Event toEvent({

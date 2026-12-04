@@ -94,7 +94,7 @@ class _CreateEventInfoScreenState extends State<CreateEventInfoScreen> {
           label: AppStrings.eventNameLabel,
           child: TextField(
             controller: _name,
-            onChanged: (text) => _draft.name = text.trim(),
+            onChanged: (text) => setState(() => _draft.name = text.trim()),
             textInputAction: TextInputAction.next,
             textCapitalization: TextCapitalization.sentences,
             style: AppTextStyles.input,
@@ -146,7 +146,7 @@ class _CreateEventInfoScreenState extends State<CreateEventInfoScreen> {
           label: AppStrings.eventVenueLabel,
           child: TextField(
             controller: _venue,
-            onChanged: (text) => _draft.venue = text.trim(),
+            onChanged: (text) => setState(() => _draft.venue = text.trim()),
             textInputAction: TextInputAction.next,
             textCapitalization: TextCapitalization.words,
             style: AppTextStyles.input,
@@ -165,7 +165,8 @@ class _CreateEventInfoScreenState extends State<CreateEventInfoScreen> {
           label: AppStrings.eventCapacityLabel,
           child: TextField(
             controller: _capacity,
-            onChanged: (text) => _draft.capacity = int.tryParse(text) ?? 0,
+            onChanged: (text) =>
+                setState(() => _draft.capacity = int.tryParse(text) ?? 0),
             keyboardType: TextInputType.number,
             inputFormatters: [FilteringTextInputFormatter.digitsOnly],
             style: AppTextStyles.input,
@@ -179,11 +180,10 @@ class _CreateEventInfoScreenState extends State<CreateEventInfoScreen> {
           ),
         ),
       ],
-      // shortcut: aucun champ n'est obligatoire pendant la phase maquette,
-      // à valider (champs marqués *) avant le build de l'APK
       bottom: PrimaryButton(
         label: AppStrings.continueLabel,
-        onPressed: widget.onContinue,
+        // Inactif tant qu'un champ marqué * est vide
+        onPressed: _draft.hasRequiredInfo ? widget.onContinue : null,
       ),
     );
   }

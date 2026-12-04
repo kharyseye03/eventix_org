@@ -46,15 +46,21 @@ void main() {
     expect(find.text('300 / 300 ${AppStrings.placesAssigned}'), findsOneWidget);
     expect(find.byIcon(Icons.check_box_rounded), findsOneWidget);
 
-    // Au-delà de la capacité : l'alerte remplace la coche
+    FilledButton save() =>
+        tester.widget<FilledButton>(find.byType(FilledButton));
+
+    // Au-delà de la capacité : l'alerte remplace la coche, et on ne peut pas enregistrer
     await tester.enterText(fields.at(2), '21');
     await tester.pump();
     expect(find.byIcon(Icons.error_rounded), findsOneWidget);
+    expect(save().onPressed, isNull);
 
+    await tester.enterText(fields.at(2), '20');
+    await tester.pump();
     await tester.tap(find.text(AppStrings.saveTicketType));
     expect(saved.single.name, 'VIP');
     expect(saved.single.price, 10000);
-    expect(saved.single.quota, 21);
+    expect(saved.single.quota, 20);
   });
 
   testWidgets('en modification, les champs sont pré-remplis', (tester) async {

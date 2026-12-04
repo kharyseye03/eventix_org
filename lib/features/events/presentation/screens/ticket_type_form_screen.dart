@@ -51,9 +51,16 @@ class _TicketTypeFormScreenState extends State<TicketTypeFormScreen> {
     super.dispose();
   }
 
+  /// Libellé, prix et nombre remplis, sans dépasser les places disponibles.
+  bool _canSave(int available) {
+    final quota = parseGroupedInt(_quota.text);
+    return _name.text.trim().isNotEmpty &&
+        parseGroupedInt(_price.text) > 0 &&
+        quota > 0 &&
+        quota <= available;
+  }
+
   void _save() {
-    // shortcut: aucun champ n'est obligatoire pendant la phase maquette,
-    // à valider (libellé, prix, quota ≤ maximum) avant le build de l'APK
     widget.onSave(
       TicketType(
         name: _name.text.trim(),
@@ -89,6 +96,7 @@ class _TicketTypeFormScreenState extends State<TicketTypeFormScreen> {
           label: AppStrings.ticketNameLabel,
           child: TextField(
             controller: _name,
+            onChanged: (_) => setState(() {}),
             textInputAction: TextInputAction.next,
             textCapitalization: TextCapitalization.sentences,
             style: AppTextStyles.input,
@@ -102,6 +110,7 @@ class _TicketTypeFormScreenState extends State<TicketTypeFormScreen> {
           label: AppStrings.ticketPriceLabel,
           child: TextField(
             controller: _price,
+            onChanged: (_) => setState(() {}),
             keyboardType: TextInputType.number,
             textInputAction: TextInputAction.next,
             inputFormatters: [ThousandsInputFormatter()],
@@ -174,7 +183,10 @@ class _TicketTypeFormScreenState extends State<TicketTypeFormScreen> {
           ),
         ),
       ],
-      bottom: PrimaryButton(label: AppStrings.saveTicketType, onPressed: _save),
+      bottom: PrimaryButton(
+        label: AppStrings.saveTicketType,
+        onPressed: _canSave(available) ? _save : null,
+      ),
     );
   }
 }

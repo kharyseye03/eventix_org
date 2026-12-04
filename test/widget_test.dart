@@ -9,6 +9,7 @@ import 'package:eventix_org/features/auth/presentation/screens/otp_screen.dart';
 import 'package:eventix_org/features/auth/presentation/screens/signup_screen.dart';
 import 'package:eventix_org/main.dart';
 import 'package:eventix_org/shared/widgets/app_logo.dart';
+import 'package:eventix_org/shared/widgets/picker_field.dart';
 
 void main() {
   testWidgets('Le splash affiche le logo puis mène à la connexion', (
@@ -126,8 +127,14 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byType(CreatePasswordScreen), findsOneWidget);
-    // Règles non bloquantes pendant la phase maquette : à remettre à isNull avec la validation
-    expect(button().onPressed, isNotNull);
+    expect(find.byType(CreatePasswordScreen), findsOneWidget);
+    expect(button().onPressed, isNull);
+
+    // Mot de passe trop court : le bouton reste inactif
+    await tester.enterText(find.byType(TextField).first, 'eventix');
+    await tester.enterText(find.byType(TextField).last, 'eventix');
+    await tester.pump();
+    expect(button().onPressed, isNull);
 
     await tester.enterText(find.byType(TextField).first, 'eventix2026ok');
     await tester.enterText(find.byType(TextField).last, 'eventix2026ok');
@@ -145,12 +152,38 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text(AppStrings.emptyEventsTitle), findsOneWidget);
 
-    // Puis son bouton ouvre la création d'événement, et « retour » y ramène
+    FilledButton bottomButton() =>
+        tester.widget<FilledButton>(find.byType(FilledButton).last);
+
+    // Infos : « Continuer » attend le libellé, la date et le lieu
+    Future<void> fillInfos() async {
+      expect(bottomButton().onPressed, isNull);
+      await tester.enterText(find.byType(TextField).at(0), 'Dakar en scène');
+      await tester.enterText(find.byType(TextField).at(1), 'Grand Théâtre');
+      await tester.tap(find.byType(PickerField).first);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('OK'));
+      await tester.pumpAndSettle();
+      expect(bottomButton().onPressed, isNotNull);
+    }
+
+    // Paiement : « Vérifier » attend un canal et un numéro valide
+    Future<void> fillPayment() async {
+      expect(bottomButton().onPressed, isNull);
+      await tester.tap(find.text(AppStrings.wave));
+      await tester.pump();
+      await tester.enterText(find.byType(TextFormField), '771234501');
+      await tester.pump();
+      expect(bottomButton().onPressed, isNotNull);
+    }
+
+    // Puis son bouton ouvre la création d'événement
     await tester.tap(find.text(AppStrings.addEvent));
     await tester.pumpAndSettle();
     expect(find.text(AppStrings.eventInfoTitle), findsOneWidget);
+    await fillInfos();
 
-    // « Continuer » mène aux types de tickets ; « retour » revient aux infos
+    // « Continuer » mène aux types de tickets
     await tester.tap(find.text(AppStrings.continueLabel));
     await tester.pumpAndSettle();
     expect(find.text(AppStrings.ticketTypesTitle), findsOneWidget);
@@ -168,6 +201,7 @@ void main() {
     await tester.tap(find.text(AppStrings.configurePayments));
     await tester.pumpAndSettle();
     expect(find.text(AppStrings.paymentTitle), findsOneWidget);
+    await fillPayment();
     await tester.tap(find.text(AppStrings.reviewEvent));
     await tester.pumpAndSettle();
     expect(find.text(AppStrings.reviewTitle), findsOneWidget);
@@ -188,13 +222,17 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text(AppStrings.emptyEventsTitle), findsOneWidget);
 
-    // Création complète : les conditions acceptées ouvrent le Scan du nouvel événement
+    // Création complète (brouillon vierge) : les conditions acceptées ouvrent
+    // le Scan du nouvel événement
     await tester.tap(find.text(AppStrings.addEvent));
     await tester.pumpAndSettle();
-    await tester.enterText(find.byType(TextField).first, 'Dakar en scène');
+    await fillInfos();
+    await tester.tap(find.text(AppStrings.continueLabel));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(AppStrings.configurePayments));
+    await tester.pumpAndSettle();
+    await fillPayment();
     for (final step in [
-      AppStrings.continueLabel,
-      AppStrings.configurePayments,
       AppStrings.reviewEvent,
       AppStrings.createEvent,
       AppStrings.acceptAndCreate,

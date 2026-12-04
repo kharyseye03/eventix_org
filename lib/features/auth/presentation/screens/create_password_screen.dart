@@ -29,9 +29,7 @@ class _CreatePasswordScreenState extends State<CreatePasswordScreen> {
   String _password = '';
   String _confirmation = '';
 
-  // shortcut: règles du mot de passe non bloquantes pendant la phase maquette (pour tester vite),
-  // à remettre avant le build de l'APK : remplacer par PasswordPolicy.isValid(_password, _confirmation)
-  bool get _canSubmit => true;
+  bool get _canSubmit => PasswordPolicy.isValid(_password, _confirmation);
 
   void _submit() {
     if (!_canSubmit) return;

@@ -70,9 +70,12 @@ class CreateEventTicketsScreen extends StatelessWidget {
           style: AppTextStyles.caption.copyWith(color: AppColors.textSecondary),
         ),
       ],
+      // Au moins un type, et pas plus de tickets que de places
       bottom: PrimaryButton(
         label: AppStrings.configurePayments,
-        onPressed: onContinue,
+        onPressed: ticketTypes.isNotEmpty && assigned <= capacity
+            ? onContinue
+            : null,
       ),
     );
   }

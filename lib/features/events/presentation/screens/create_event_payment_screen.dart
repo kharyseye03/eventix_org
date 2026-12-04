@@ -53,11 +53,10 @@ class CreateEventPaymentScreen extends StatelessWidget {
             background: AppColors.surface,
           ),
         ],
-        // shortcut: aucun canal ni numéro n'est exigé pendant la phase maquette,
-        // à valider (au moins un canal, numéros valides) avant le build de l'APK
+        // Au moins un canal, et un numéro valide pour chaque canal coché
         bottom: PrimaryButton(
           label: AppStrings.reviewEvent,
-          onPressed: onContinue,
+          onPressed: draft.hasValidPayments ? onContinue : null,
         ),
       ),
     );

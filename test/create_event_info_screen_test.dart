@@ -50,6 +50,12 @@ void main() {
     expect(draft.name, 'Dakar en scène');
     expect(draft.capacity, 250);
 
+    // Le lieu manque encore : « Continuer » reste inactif
+    await tester.tap(find.text(AppStrings.continueLabel));
+    expect(continued, isFalse);
+
+    await tester.enterText(find.byType(TextField).at(1), 'Grand Théâtre');
+    await tester.pump();
     await tester.tap(find.text(AppStrings.continueLabel));
     expect(continued, isTrue);
   });
